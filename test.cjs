@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {join}=require('node:path');
-const src=fs.readFileSync(join(__dirname,'index.html'),'utf8');
+const src=fs.readFileSync(join(__dirname,'src','spiel.js'),'utf8');
 const lib=src.slice(src.indexOf('const PI='),src.indexOf('const canvas='))+src.slice(src.indexOf('const cross='),src.indexOf('function rings'));
 const {slice,measure,outline,rnd}=Function(lib+';return {slice,measure,outline,rnd}')();
 for(let i=0;i<500;i++){
