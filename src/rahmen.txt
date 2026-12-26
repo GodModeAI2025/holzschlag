@@ -24,7 +24,7 @@ button:hover:not(:disabled){background:#525340;transform:translateY(-1px)}button
 header,#record,#progress,footer,#status{position:absolute;pointer-events:none;user-select:none;text-shadow:0 2px 12px #100f0780}
 header button,footer button,#record button{pointer-events:auto}
 header,#record,.row,.pileTop,.steps{display:flex;align-items:center;gap:10px}
-header{top:max(env(safe-area-inset-top),var(--space));left:var(--space);right:var(--space);justify-content:space-between;align-items:flex-start}
+header{top:max(env(safe-area-inset-top),var(--space));left:max(var(--space),env(safe-area-inset-left));right:max(var(--space),env(safe-area-inset-right));justify-content:space-between;align-items:flex-start}
 .cap{font:700 .73rem/1.45 -apple-system,BlinkMacSystemFont,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--honey)}
 header .cap{margin:0 0 6px 3px}
 #progress{top:43%;left:var(--space);width:min(21vw,240px);padding:17px 18px 19px;border:1px solid var(--line);border-radius:20px;background:#1a221ccf;backdrop-filter:blur(14px);box-shadow:0 16px 40px #19160520}
@@ -71,7 +71,7 @@ dialog p{margin:14px 0;line-height:1.6;color:#e3ddc8}dialog strong{color:var(--h
 @media(max-height:640px) and (orientation:landscape){
  header{top:10px}#brand,#record,#hint{display:none}#slate{padding:9px 12px;border:0;background:#151b11b3}
  #slate>strong{font-size:1.05rem}#actions{padding:3px}
- #progress{bottom:9px;left:12px;transform:none;width:auto}#progress .cap{display:none}#pieces{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 8px}footer{left:auto;right:10px;bottom:9px;transform:none;width:auto;align-items:flex-end}
+ #progress{bottom:max(9px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));transform:none;width:auto}#progress .cap{display:none}#pieces{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 8px}footer{left:auto;right:max(10px,env(safe-area-inset-right));bottom:max(9px,env(safe-area-inset-bottom));transform:none;width:auto;align-items:flex-end}
  h1{font-size:1.8rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -40,6 +40,8 @@ Ein abgebrochener Zug darf kein Stück spalten. Beim Wechsel aus dem Fenster wir
 
 Die Umsetzung liegt in [`src/spiel.js`](../src/spiel.js), [`bild-test.cjs`](../bild-test.cjs).
 
+Der Holzboden füllt den Bildschirm. Die obere Leiste, das Schnittergebnis und die Tasten unten richten sich nach den seitlichen und unteren Schutzabständen des Browsers. Der [Browsertest](../browser-test.cjs) prüft 852 × 283 Pixel mit seitlich je 59 Pixeln und unten 20 Pixeln Rand.
+
 Die Browserprüfung lief mit zwei getrennten Chrome-Prozessen auf demselben Mac. Sie deckt Einladung, Runde, Unterbrechung, Wiederbeitritt und Revanche ab. Ein zweites physisches Gerät war dabei nicht beteiligt.
 
 Bei laufender Uhr in Chrome auf einem Mac mit M5 Max ergaben sich bei 1.280 × 720 Pixeln 60,3 Bilder pro Sekunde vor und 60,0 nach der Änderung. Bei 844 × 390 Pixeln mit emulierter Berührung und doppelter Pixeldichte waren es 60,2 und 60,3. Gezählt wurden über jeweils 3,1 Sekunden Browserbilder mit WebGL-Zeichnung. Das ist eine kurze Messung auf diesem Mac.

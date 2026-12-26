@@ -16,6 +16,18 @@ async function check(p,url,engine){
   await p.goto(url,{waitUntil:'load',timeout:45000});
   if(errors.length)throw Error(errors.join('\n'));
   await p.locator(wood?'#problem':'#curtain').waitFor({state:'hidden',timeout:15000});
+  if(engine==='chromium'&&url.startsWith('file')){
+    const cdp=await p.context().newCDPSession(p),old=p.viewportSize();
+    await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{left:59,right:59,bottom:20}});
+    await p.setViewportSize({width:852,height:283});
+    const free=await p.locator('header button,footer button').evaluateAll(buttons=>buttons.every(b=>{
+      const r=b.getBoundingClientRect();
+      return !r.width||r.left>=59&&r.right<=793&&r.bottom<=263;
+    }));
+    assert.ok(free,'Die Tasten liegen innerhalb der sicheren Anzeigefläche');
+    await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{}});
+    await p.setViewportSize(old);
+  }
   const accessibility={};
   if(engine==='chromium'&&url.startsWith('http')){
     await p.evaluate(require('axe-core').source);
