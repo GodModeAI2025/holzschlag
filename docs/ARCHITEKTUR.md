@@ -31,3 +31,19 @@ Das unveränderte `vendor/pq.min.js` schützt den Datenkanal zusätzlich mit ML-
 ## Grenzen der Prüfung
 
 Die Zeitmessung umfasst alle drei Hiebe. Laub, Gräser und Steine werden in Gruppen gezeichnet. Der Schnitt verläuft durch einen konvexen Querschnitt. Astwuchs und physikalisches Reißen längs der Faser werden nicht simuliert. Die Bildfolge im [Spielbericht](../README.md) nutzt eine vorgegebene Uhr. Für Leistungswerte zählt der echte Browser-Takt. Das Online-Protokoll dient privaten Runden. Es gibt keine unabhängige Prüfung der Ergebnisse durch einen Turnierserver.
+
+## Grafik und Steuerung · 26. Dezember 2026
+
+Three.js zeigt das Holz. Ein Schnitt in der Ebene liefert sowohl die Vorschau als auch die gewerteten Flächen. Nur Loslassen nach einer gültigen Geste oder ein Tastendruck darf den nächsten Hieb verbrauchen.
+
+Ein abgebrochener Zug darf kein Stück spalten. Beim Wechsel aus dem Fenster wird die Geste verworfen. Die Vorschau wird bei gleicher Schnittlage wiederverwendet.
+
+Die Umsetzung liegt in [`src/spiel.js`](../src/spiel.js), [`bild-test.cjs`](../bild-test.cjs).
+
+Die Browserprüfung lief mit zwei getrennten Chrome-Prozessen auf demselben Mac. Sie deckt Einladung, Runde, Unterbrechung, Wiederbeitritt und Revanche ab. Ein zweites physisches Gerät war dabei nicht beteiligt.
+
+Bei laufender Uhr in Chrome auf einem Mac mit M5 Max ergaben sich bei 1.280 × 720 Pixeln 60,3 Bilder pro Sekunde vor und 60,0 nach der Änderung. Bei 844 × 390 Pixeln mit emulierter Berührung und doppelter Pixeldichte waren es 60,2 und 60,3. Gezählt wurden über jeweils 3,1 Sekunden Browserbilder mit WebGL-Zeichnung. Das ist eine kurze Messung auf diesem Mac.
+
+Die [Vergleichsbilder und die Prüfschritte](../PROMPT.md#bildvergleich) gehören zur Dokumentation. Das Spiel lädt das GIF nie. Die Tests öffneten die HTML-Datei lokal und über HTTP in Chromium, Firefox und WebKit. Die schmale Ansicht ist eine Simulation.
+
+Die Hinweise aus [Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) und [GameDev Skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) wurden für die Reihenfolge der Prüfung genutzt. Erst eine Spielaktion ausführen, dann Eingabe und Rückmeldung getrennt beurteilen. Die vorhandenen Browserprüfungen übernehmen die Wiederholung. Dafür braucht die Spielseite keinen zusätzlichen Dienst.

@@ -2,6 +2,8 @@
 
 [**Spielen**](https://godmodeai2025.github.io/holzschlag/)
 
+[**Spielszene als GIF** · 3,0 s](bilder/spiel.gif) · [Vorher und nachher](PROMPT.md#bildvergleich) · [Steuerung](PROMPT.md#bedienung) · [Architektur](docs/ARCHITEKTUR.md)
+
 Drei Hiebe, vier Scheite. Teile den Stamm so, dass jedes Stück ein Viertel der ursprünglichen Querschnittsfläche hat. Du kannst einen Schnitt auch nach dem letzten Hieb noch zurücknehmen. Mit „Stapeln & weiter“ speicherst du das Ergebnis und holst den nächsten Stamm.
 
 ## Start und Steuerung

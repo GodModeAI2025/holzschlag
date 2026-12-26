@@ -90,6 +90,9 @@ body #duoBadge:hover{transform:translateX(-50%)}
  #slate{padding:10px 24px}#slate>strong{font-size:1.32rem}#hint{font-size:.87rem}
  footer{bottom:18px;gap:7px}
 }
+#actions button:active:not(:disabled){background:#ffe5a0;color:#1c2119;transform:scale(.94)}
+#actions button:focus-visible{outline:3px solid #fff3bf;outline-offset:1px}
+#instructions strong{color:#ffdc94}
 </style>
 </head>
 <body>
@@ -121,7 +124,7 @@ body #duoBadge:hover{transform:translateX(-50%)}
 </footer>
 <dialog id="instructions">
  <div class="pileTop"><h2>Vier Scheite</h2><button class="icon" data-close aria-label="Schließen">✕</button></div>
- <p>Teile den Stamm mit <strong>drei Hieben</strong> in vier gleich große Stücke. Die Linie zeigt die Schneide und die beiden Zahlen zeigen, wie viel Holz auf jeder Seite liegt.</p>
+ <p>Teile den Stamm mit <strong>drei Hieben</strong> in vier gleich große Stücke. Die Linie zeigt die Schneide. Die Zahlen geben den Anteil am ganzen Stamm an. Ein Häkchen markiert ein Stück nahe am Ziel von 25 %.</p>
  <p><strong>Ziehen</strong> legt den Schnitt frei fest. Beim Loslassen fällt das Beil. Mit einem kurzen Tipp wählst du ein Stück und verschiebst die Schneide. Du kannst auch direkt „Spalten“ drücken.</p>
  <p><strong>← →</strong> drehen die Schneide, <strong>↑ ↓</strong> verschieben sie. Mit <strong>Tab</strong> erreichst du alle Knöpfe. Mit <strong>S</strong> wechselst du das Scheit, mit der <strong>Leertaste</strong> schlägst du zu. <strong>Z</strong> macht den letzten Hieb rückgängig.</p>
  <p>Über den Knopf mit zwei Personen lädst du jemanden auf ein zweites Gerät ein. Ihr bekommt denselben Stamm. Sobald ihr beide euer Ergebnis bestätigt habt, seht ihr den Vergleich. Dein lokaler Stapel bleibt erhalten.</p>

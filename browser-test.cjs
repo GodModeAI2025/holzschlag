@@ -12,6 +12,7 @@ async function check(p,url,engine){
   p.on('pageerror',e=>errors.push(String(e).slice(0,200)));
   p.on('request',req=>{if(req.url()!==url&&!req.url().startsWith('data:'))outside.push(req.url().split('?')[0])});
   p.on('websocket',()=>outside.push('WebSocket'));
+  await p.emulateMedia({reducedMotion:'reduce'});
   await p.goto(url,{waitUntil:'load',timeout:45000});
   if(errors.length)throw Error(errors.join('\n'));
   await p.locator(wood?'#problem':'#curtain').waitFor({state:'hidden',timeout:15000});
@@ -41,7 +42,10 @@ async function check(p,url,engine){
     await p.keyboard.press('Escape');
     await p.locator('body[data-state=playing]').waitFor();
   }else{
-    await p.locator('#world').focus();await p.keyboard.press('Space');
+    await p.locator('#world').focus();
+    await p.mouse.move(400,310);await p.mouse.down();await p.mouse.move(650,330);
+    await p.evaluate(()=>window.dispatchEvent(new Event('blur')));await p.mouse.up();
+    assert.equal(await p.locator('#hit').isDisabled(),false,'Abgebrochene Geste spaltet kein Holz');await p.keyboard.press('Space');
     await p.locator('#world[data-pieces="2"]').waitFor();
     await p.locator('#undo').click();
     await p.locator('#world[data-pieces="1"]').waitFor();

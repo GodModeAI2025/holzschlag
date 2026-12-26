@@ -56,3 +56,33 @@ Three.js legt den Zeiger mit einem Raycaster auf die Schnittebene. Die Flächenb
 Die Geometrieprüfung vergleicht 160.000 Schnitte und 500 Eckpunkte. Eine Runde prüft in vier Fenstergrößen auch Zurücknehmen, Stapeln und erneutes Öffnen. Beide Vergleichsläufe ergeben 97 Prozent Gleichmaß. Die Schneide trennt die erste Hälfte. Späne lösen sich am Schnitt. Prüfe den Vergleich bei identischer Eingabefolge. Miss die Bildrate mit laufender Uhr. Prüfe Start und Steuerung bei 320 Pixeln Breite, Hoch- und Querformat. Spiele zu zweit bis zur Wertung, trenne den Datenkanal und prüfe Wiederaufnahme und Revanche. Protokolliere, was wirklich auf Geräten und was in Browserprozessen geprüft wurde.
 
 Der Schnitt verläuft durch einen konvexen Querschnitt. Astwuchs und physikalisches Reißen längs der Faser werden nicht simuliert.
+
+## Grafik und Steuerung · 26. Dezember 2026
+
+Teile einen Stamm mit drei Hieben in vier Stücke mit möglichst gleicher Querschnittsfläche. Erhalte Regeln, Spielstände und vorhandene Spielarten. Nutze die bestehende Darstellung und Eingabesteuerung. Zeige die nächste Aktion vor dem Auslösen und gib nach der Eingabe eine sichtbare Rückmeldung. Bewahre das Solospiel ohne Netz und den zweiten Platz per Einladungslink.
+
+### Bedienung
+
+← → drehen · ↑ ↓ verschieben · S Stück wechseln · Leertaste spalten · Z zurück
+
+Ein Stück antippen. Quer darüber ziehen und erst bei passenden Anteilen loslassen. Das Ziel ist ein Viertel pro Stück.
+
+### Was sich im Spiel gezeigt hat
+
+Ein abgebrochener Zug darf kein Stück spalten. Beim Wechsel aus dem Fenster wird die Geste verworfen. Die Vorschau wird bei gleicher Schnittlage wiederverwendet.
+
+Streiflicht zeichnet die Rinde nach. Schneide und Holz reflektieren unterschiedlich. Eine zweifarbige Vorschau zeigt die Flächen vor dem Hieb.
+
+### Wiederholbare Prüfung
+
+Ein Stück antippen, die Schneide drehen, einen Zug abbrechen und dann drei Hiebe ausführen. Einen Hieb zurücknehmen und mit anderer Lage neu schneiden.
+
+Mit eingerichteter Testumgebung laufen `npm test`, `npm run test:browser`, `npm run test:online`. Für die letzte Prüfung brauchen die beiden Browser eine Netzverbindung. Die [Architektur](docs/ARCHITEKTUR.md) nennt die verwendeten Bausteine und die Grenzen der Prüfung.
+
+### Bildvergleich
+
+Bild 5 von 12, Spielschritt 29 im selben Ablauf. [Spielszene als GIF ansehen](bilder/spiel.gif).
+
+| Vorher | Nachher |
+| --- | --- |
+| ![Holzschlag vor der Änderung](bilder/steuerung-vorher.jpg) | ![Holzschlag nach der Änderung](bilder/steuerung-nachher.jpg) |
